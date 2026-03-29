@@ -14,7 +14,7 @@ function Footer() {
                             </div>
                             <div>
                                 <p className="text-sm text-gray-600">
-                                    &copy; Copyright 2025. All Rights Reserved by Ankit.
+                                &copy; Copyright 2026. All Rights Reserved by Ankit.
                                 </p>
                             </div>
                         </div>
