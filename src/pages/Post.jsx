@@ -12,8 +12,7 @@ export default function Post() {
 
   const userData = useSelector((state) => state.auth.userData);
 
-  const isAuthor =
-    post && userData ? post.userId === userData.$id : false;
+  const isAuthor = post && userData ? post.userId === userData.$id : false;
 
   useEffect(() => {
     if (!slug) {
@@ -42,25 +41,54 @@ export default function Post() {
   if (!post) return null;
 
   return (
-    <div className="py-8">
+    <div className="py-4 sm:py-6 md:py-8">
       <Container>
-
         {/* IMAGE */}
-        <div className="w-full mb-6 relative">
-          <div className="w-full h-96 overflow-hidden rounded-xl border bg-gray-200 flex justify-center items-center">
+        <div className="relative w-full mb-6">
+          <div
+            className="
+        w-full
+        h-52 sm:h-64 md:h-80 lg:h-96
+        overflow-hidden
+        rounded-xl
+        border
+        bg-gray-200
+      "
+          >
             <img
               src={appwriteService.getFilePreview(post.featuredImage)}
               alt={post.title}
               className="w-full h-full object-cover"
+              loading="lazy"
             />
           </div>
 
           {isAuthor && (
-            <div className="absolute right-6 top-6 flex gap-3">
+            <div
+              className="
+          absolute
+          top-3 right-3
+          sm:top-6 sm:right-6
+          flex flex-col sm:flex-row
+          gap-2
+          bg-white/70 backdrop-blur
+          p-2 rounded-lg
+        "
+            >
               <Link to={`/edit-post/${post.$id}`}>
-                <Button bgColor="bg-green-500">Edit</Button>
+                <Button
+                  bgColor="bg-green-500"
+                  className="w-full sm:w-auto text-sm"
+                >
+                  Edit
+                </Button>
               </Link>
-              <Button bgColor="bg-red-500" onClick={deletePost}>
+
+              <Button
+                bgColor="bg-red-500"
+                onClick={deletePost}
+                className="w-full sm:w-auto text-sm"
+              >
                 Delete
               </Button>
             </div>
@@ -68,15 +96,37 @@ export default function Post() {
         </div>
 
         {/* TITLE */}
-        <div className="w-full mb-4">
-          <h1 className="text-2xl font-bold">{post.title}</h1>
+        <div className="mb-6 sm:mb-8 text-center sm:text-left">
+          <h1
+            className="
+            text-3xl
+            sm:text-4xl
+            md:text-5xl
+            font-extrabold
+            text-gray-900
+            leading-[1.1]
+            tracking-tight
+            break-words
+          "
+          >
+            {post.title}
+          </h1>
+          <div className="mt-4 h-1 w-20 bg-blue-600 rounded-full mx-auto sm:mx-0"></div>
         </div>
 
         {/* CONTENT */}
-        <div className="browser-css">
+        <div
+          className="
+      browser-css
+      prose
+      prose-sm
+      sm:prose-base
+      lg:prose-lg
+      max-w-none
+    "
+        >
           {parse(post.content)}
         </div>
-
       </Container>
     </div>
   );

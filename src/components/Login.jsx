@@ -72,12 +72,15 @@ function Login() {
                 required: true,
               })}
             />
-
-            
-        
             <Button type="submit" className="w-full">
               Sign in
             </Button>
+
+            <h3 className="w-full  text-blue-400 cursor-pointer hover:underline">
+              <Link to="/forgot-password">
+                Forgot Password?
+              </Link>
+            </h3>
           </div>
         </form>
       </div>

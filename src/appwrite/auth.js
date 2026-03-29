@@ -52,22 +52,39 @@ export class AuthService {
       console.log("Logout error:", error);
     }
   }
-// ---------------- PASSWORD RESET ----------------
-//   async forgetPassword(email) {
-//     try {
-//       return await this.account.createRecovery(email, conf.passwordResetUrl);
-//     } catch (error) {
-//       throw error;
-//     }
-// }
 
-//   async resetPassword(userId, secret, newPassword) {
-//     try {
-//       return await this.account.updateRecovery(userId, secret, newPassword);
-//     } catch (error) {
-//       throw error;
-//     } 
-// }
+  //---------------- PASSWORD RESET ----------------
+  //   async forgetPassword(email) {
+  //     try {
+  //       return await this.account.createRecovery(email, conf.passwordResetUrl);
+  //     } catch (error) {
+  //       throw error;
+  //     }
+  // }
+
+  //   async resetPassword(userId, secret, newPassword) {
+  //     try {
+  //       return await this.account.updateRecovery(userId, secret, newPassword);
+  //     } catch (error) {
+  //       throw error;
+  //     }
+  // }
+  //   async getSession(sessionId) {
+  //     try {
+  //       return await this.account.getSession(sessionId);
+  //     } catch (error) {
+  //       throw error;
+  //     }
+
+  //     async updateName(newName) {
+  //       try {
+  //         const user = await this.account.updateName(newName);
+  //         return user;
+  //       } catch (error) {
+  //         throw error;
+  //       }
+  //     }
+  // }
 }
 const authService = new AuthService();
 export default authService;

@@ -119,55 +119,50 @@ export class Service {
       return "";
     }
 
-    const url = this.bucket.getFileView(
-      conf.appwriteBucketId,
-      fileId
-    );
+    const url = this.bucket.getFileView(conf.appwriteBucketId, fileId);
 
     console.log("🖼️ IMAGE URL:", url);
     return url;
   }
 
-
   // DOWNLOAD FILE
-//   async getFileDownload(fileId) {
-//     try {
-//       return await this.bucket.getFileDownload(
-//         conf.appwriteBucketId,
-//         fileId
-//       );
-//     } catch (error) {
-//       console.error("❌ getFileDownload error:", error);
-//       return null;
-//     }
-//   }
+  //   async getFileDownload(fileId) {
+  //     try {
+  //       return await this.bucket.getFileDownload(
+  //         conf.appwriteBucketId,
+  //         fileId
+  //       );
+  //     } catch (error) {
+  //       console.error("❌ getFileDownload error:", error);
+  //       return null;
+  //     }
+  //   }
 
-// // FILE INFO
-//   async getFileInfo(fileId) {
-//     try {
-//       return await this.bucket.getFile(
-//         conf.appwriteBucketId,
-//         fileId
-//       );
-//     } catch (error) {
-//       console.error("❌ getFileInfo error:", error);
-//       return null;
-//     }
-//   }
-//  async likePost(slug, userId) {
-//     try {
-//       const post = await this.getPost(slug);
-//       if (!post) {
-//         console.error("❌ likePost error: Post not found");
-//         return null;
-//       }
-    
-//   } catch (error) { 
-//       console.error("❌ likePost error:", error);
-//       return null;
-//     } 
-// }
+  // // FILE INFO
+  //   async getFileInfo(fileId) {
+  //     try {
+  //       return await this.bucket.getFile(
+  //         conf.appwriteBucketId,
+  //         fileId
+  //       );
+  //     } catch (error) {
+  //       console.error("❌ getFileInfo error:", error);
+  //       return null;
+  //     }
+  //   }
+  //  async likePost(slug, userId) {
+  //     try {
+  //       const post = await this.getPost(slug);
+  //       if (!post) {
+  //         console.error("❌ likePost error: Post not found");
+  //         return null;
+  //       }
+
+  //   } catch (error) {
+  //       console.error("❌ likePost error:", error);
+  //       return null;
+  //     }
+  // }
 }
-
 const service = new Service();
 export default service;

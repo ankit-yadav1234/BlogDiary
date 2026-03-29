@@ -35,6 +35,22 @@ const router = createBrowserRouter([
             ),
         },
         {
+            path: "/forgot-password",
+            element: (
+                <AuthLayout authentication={false}>
+                    <Login />
+                </AuthLayout>
+            ),
+        },
+            {
+            path: "/forgot-password",
+            element: (
+                <AuthLayout authentication={false}>
+                    <Login />
+                </AuthLayout>
+            ),
+        },
+        {
             path: "/signup",
             element: (
                 <AuthLayout authentication={false}>
